@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# GoBrew runtime artifacts
+last_shot.png
+.tmp_lua_check.lua
+psp/tmp_shot.png
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

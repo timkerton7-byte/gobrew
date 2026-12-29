@@ -1,0 +1,12 @@
+{
+  "psp": {
+    "host": "192.168.1.77",
+    "port": 7777,
+    "timeout": 8
+  },
+  "project": {
+    "name": "gobrew",
+    "psp_dir": "psp",
+    "docs_dir": "docs"
+  }
+}
