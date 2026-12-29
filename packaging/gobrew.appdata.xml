@@ -22,6 +22,12 @@
   <url type="homepage">https://github.com/timkerton7-byte/gobrew</url>
   <developer_name>timkerton7-byte</developer_name>
   <releases>
+    <release version="0.3.0" date="2026-12-29">
+      <description>
+        <p>GoBrew Studio: Qt editor with dockable panels (project tree, scenes,
+        assets, console), live PSP viewport, built-in Lua editor.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-29">
       <description>
         <p>GoBrew Workbench: graphical UI (connection, live logs, eval console,

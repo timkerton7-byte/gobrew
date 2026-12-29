@@ -19,7 +19,7 @@ USAGE = """GoBrew - PC tools for the tiny PSP Go Lua engine
 usage:
   gobrew [mcp]                       MCP server when run by an MCP client (piped stdio);
                                      double-click / interactive start opens the UI
-  gobrew ui                          GoBrew Workbench (graphical UI)
+  gobrew ui                          GoBrew Studio (Qt UI, dockable panels)
   gobrew ping                        check the bridge on PSP
   gobrew logs [n]                    engine log tail
   gobrew eval "<lua code>"           run Lua inside the running game
@@ -68,9 +68,14 @@ def main() -> int:
         import gobrew_mcp  # noqa: PLC0415
         return gobrew_mcp.main()
 
-    if cmd == "ui":
-        import gobrew_ui  # noqa: PLC0415
-        return gobrew_ui.main()
+    if cmd == "ui" or cmd == "studio":
+        try:
+            import gobrew_studio  # noqa: PLC0415
+            return gobrew_studio.main()
+        except ImportError:
+            # нет PySide6 — старый Tk-Workbench
+            import gobrew_ui  # noqa: PLC0415
+            return gobrew_ui.main()
 
     if cmd == "assets":
         import make_assets  # noqa: PLC0415

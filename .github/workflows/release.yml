@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install build deps
-        run: pip install pyinstaller pillow
+        run: pip install pyinstaller pillow pyside6
 
       - name: Build exe
         run: pyinstaller --onefile --clean --name gobrew --distpath dist tools/gobrew.py
@@ -61,7 +61,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install build deps
-        run: pip install pyinstaller pillow
+        run: pip install pyinstaller pillow pyside6
 
       - name: Build binary
         run: |

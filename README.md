@@ -54,21 +54,32 @@ gobrew.exe assets                      ./GoBrew-*.AppImage assets
 gobrew.exe mcp                         MCP-сервер (для агентов, или просто пайпы)
 ```
 
-## Workbench UI
+## GoBrew Studio (UI)
 
-`gobrew ui` (или двойной клик по exe) открывает рабочий стол движка:
+`gobrew ui` (или двойной клик по exe) открывает **GoBrew Studio** — редактор
+движка на Qt в духе Godot: тёмная тема, докируемые панели, живой вьюпорт.
 
-| Вкладка | Что делает |
+```
+┌ Project ─┐  ┌────────── Viewport (live PSP) ──────┐  ┌ Scenes ─┐
+│ дерево    │  │  скриншот экрана консоли 1.5s       │  │ список  │
+│ файлов    │  └─────────────────────────────────────┘  │ кнопки  │
+│ psp/      │  ┌ Code Editor (Lua, Save+Push) ──────┐  └─ Assets ┘
+└───────────┘  ┌────────── Console (лог + eval) ─────┐
+               └──────────────────────────────────────┘
+```
+
+| Панель | Что делает |
 |---|---|
-| **Console** | живой лог PSP с автоподгрузкой + EVAL-строка (Lua выполняется прямо в работающей игре) |
-| **Scenes** | список `psp/game/*.lua`: открыть, создать (шаблон 2D/3D), запушить на PSP, **переключить сцену на устройстве** |
-| **Editor** | встроенный редактор Lua: Load → правка → Save / Save+Push / Save+Push+Reload |
-| **Screenshot** | скриншот экрана PSP (480x272 x2), режим **auto (2s)** — живая картинка с консоли, Save as... |
-| **Assets** | файлы `psp/assets` с превью + конвертер арта с ПК (автоскейл под лимит 512x512) |
+| **Viewport** | живой экран PSP (auto 1.5s), Grab, Save as... — твой «превью игры» |
+| **Project** | дерево `psp/`, двойной клик — открыть файл в редакторе |
+| **Scenes** | сцены `psp/game/*.lua`: New (шаблон 2D/3D), Push, Push+Reload, **Switch on device** |
+| **Code Editor** | Lua: Save / Save+Push / Save+Push+Reload |
+| **Assets** | список ассетов с превью + Convert PC image (лимит 512x512) |
+| **Console** | лог движка + строка `eval>` — Lua выполняется прямо в работающей игре |
 
-Тулбар: host/port PSP, Ping, **Deploy psp/** (залить всё + перезапуск), Reload,
-Save config (пишет `gobrew.json` рядом с exe). Статус-бар снизу показывает
-живой ответ моста (сцена/fps/ram).
+Тулбар: Ping / Deploy psp/ / Reload / Screenshot + host/port.
+Все панели перетаскиваются и закрываются (View). Без PySide6 доступен
+простой Tk-фоллбэк (`gobrew ui` попробует Studio первым).
 
 MCP для OpenCode с бинариком:
 
