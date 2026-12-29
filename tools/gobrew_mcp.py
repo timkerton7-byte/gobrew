@@ -12,6 +12,8 @@ MCP-сервер (stdio, pure stdlib) для работы ИИ-агентов с
   project_read/lua_validate -> psp_push -> psp_screenshot -> psp_logs
   (и psp_reload, если менял не game/-скрипты, а движок/конфиг).
 """
+from __future__ import annotations
+
 import base64
 import json
 import os

@@ -15,6 +15,8 @@ PC-клиент моста агентов. Подключается к TCP-се�
   python tools/gobrew_bridge.py reload
   python tools/gobrew_bridge.py deploy
 """
+from __future__ import annotations
+
 import json
 import os
 import pathlib
@@ -129,7 +131,7 @@ class GobrewBridge:
         _, data = self.request("PULL", remote_path)
         return data
 
-    def list(self, dir_: str = "") -> str:
+    def list_dir(self, dir_: str = "") -> str:
         _, data = self.request("LIST", dir_)
         return data.decode("utf-8", "replace")
 
@@ -186,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             out.write_bytes(data)
             print(f"saved {out} ({len(data)} bytes)")
         elif cmd == "list":
-            print(br.list(argv[1] if len(argv) > 1 else ""))
+            print(br.list_dir(argv[1] if len(argv) > 1 else ""))
         elif cmd == "reload":
             print(br.reload())
         elif cmd == "deploy":
