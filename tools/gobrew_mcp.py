@@ -31,7 +31,7 @@ from gobrew_common import app_root  # noqa: E402
 ROOT = app_root()
 
 PSP_DIR = ROOT / "psp"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 SCENE_TEMPLATE_2D = '''----------------------------------------------------------------------
 -- GOBREW :: game/{name}.lua  (auto-generated scene scaffold)
@@ -222,6 +222,31 @@ def tool_engine_api(_: dict) -> dict:
     return _text_result("docs/ENGINE.md not found", True)
 
 
+HANDBOOK_PARTS = [
+    ("ENGINE.md", "ENGINE + ONELUA API (читать ПЕРВЫМ — это контракт движка)"),
+    ("PORTING.md", "PORTING: как переносить игры с ПК"),
+    ("AGENT.md", "AGENT: MCP-инструменты, протокол моста, цикл работы"),
+    ("INSTALL.md", "INSTALL: установка на PSP Go, WiFi, траблшутинг"),
+]
+
+
+def tool_agent_handbook(_: dict) -> dict:
+    """Вся документация проекта одним вызовом — «фул документация» для агентов."""
+    parts = []
+    for fname, title in HANDBOOK_PARTS:
+        p = ROOT / "docs" / fname
+        if p.exists():
+            parts.append(f"\n\n{'=' * 70}\n# PART: {title}\n{'=' * 70}\n\n"
+                         + p.read_text(encoding="utf-8", errors="replace"))
+    if not parts:
+        return _text_result("docs/ folder not found next to the binary", True)
+    head = ("GOBREW AGENT HANDBOOK — полная документация движка.\n"
+            "Проект: https://github.com/timkerton7-byte/gobrew\n"
+            "Порядок работы: прочти PART ENGINE, потом PORTING/AGENT.\n"
+            "Сцены: psp/game/*.lua (грузятся автоматически), эталон — psp/game/play2d.lua.\n")
+    return _text_result(head + "\n".join(parts))
+
+
 def tool_project_list(args: dict) -> dict:
     sub = args.get("subdir", "")
     base = _safe_rel(sub) if sub else ROOT
@@ -410,6 +435,8 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "engine_api", "description": "Full engine + OneLua API cheatsheet (docs/ENGINE.md). Read this BEFORE writing scene code.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "agent_handbook", "description": "COMPLETE project documentation in one call (engine API + porting guide + agent workflow + install). Call this if you need the full picture or 'full documentation'.",
+     "inputSchema": {"type": "object", "properties": {}}},
     {"name": "project_list", "description": "List project files (optionally under subdir).",
      "inputSchema": {"type": "object", "properties": {"subdir": {"type": "string"}}}},
     {"name": "project_read", "description": "Read a project text file.",
@@ -452,6 +479,7 @@ TOOLS = [
 DISPATCH = {
     "engine_info": tool_engine_info,
     "engine_api": tool_engine_api,
+    "agent_handbook": tool_agent_handbook,
     "project_list": tool_project_list,
     "project_read": tool_project_read,
     "project_write": tool_project_write,
@@ -471,9 +499,11 @@ DISPATCH = {
 
 INSTRUCTIONS = (
     "GoBrew: Lua game engine for PSP Go (OneLua). "
-    "Workflow: engine_api first, edit psp/game/*.lua scenes, lua_validate, "
+    "Full documentation: call agent_handbook (all docs in one result) or engine_api (API only). "
+    "Workflow: read docs first, edit psp/game/*.lua scenes, lua_validate, "
     "psp_push, then psp_screenshot/psp_logs to verify. psp_eval runs Lua live. "
-    "PSP must be on WiFi with the game running and bridge enabled."
+    "PSP must be on WiFi with the game running and bridge enabled. "
+    "Docs site: https://timkerton7-byte.github.io/gobrew/"
 )
 
 
