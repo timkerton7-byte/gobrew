@@ -22,7 +22,7 @@ for f in lua_files:
 msgs.append({"jsonrpc": "2.0", "id": 99, "method": "tools/call",
              "params": {"name": "engine_info", "arguments": {}}})
 
-p = subprocess.run([sys.executable, "tools/gobrew_mcp.py"],
+p = subprocess.run([sys.executable, "tools/gobrew.py"],
                    input="\n".join(json.dumps(m) for m in msgs),
                    capture_output=True, text=True, timeout=120, cwd=str(ROOT))
 

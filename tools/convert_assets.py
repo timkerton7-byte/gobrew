@@ -12,7 +12,7 @@ import argparse
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from gobrew_common import app_root
 
 
 def convert(src: pathlib.Path, out: pathlib.Path, max_w: int = 512, max_h: int = 512,
@@ -46,7 +46,7 @@ def main() -> int:
     if not src.exists():
         print(f"not found: {src}", file=sys.stderr)
         return 1
-    out = pathlib.Path(a.out) if a.out else ROOT / "psp" / "assets" / src.name
+    out = pathlib.Path(a.out) if a.out else app_root() / "psp" / "assets" / src.name
     print(convert(src, out, a.max, a.max, a.scale))
     return 0
 

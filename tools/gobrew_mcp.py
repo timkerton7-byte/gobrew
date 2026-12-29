@@ -21,10 +21,12 @@ import shutil
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from gobrew_bridge import BridgeError, GobrewBridge, load_config  # noqa: E402
+from gobrew_common import app_root  # noqa: E402
+
+ROOT = app_root()
 
 PSP_DIR = ROOT / "psp"
 VERSION = "0.1.0"

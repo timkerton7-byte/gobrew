@@ -14,7 +14,9 @@ import sys
 import wave
 import pathlib
 
-ASSETS = pathlib.Path(__file__).resolve().parent.parent / "psp" / "assets"
+from gobrew_common import app_root
+
+ASSETS = app_root() / "psp" / "assets"
 SR = 22050  # sample rate
 
 

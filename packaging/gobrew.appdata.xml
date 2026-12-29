@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.timkerton7byte.gobrew</id>
+  <name>GoBrew</name>
+  <summary>Tiny Lua game engine for PSP Go with an MCP agent bridge</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      GoBrew is a small Lua game engine that runs on PSP Go homebrew
+      (OneLua v4). The PC side ships as one binary that is both an
+      MCP server (for AI agents like OpenCode) and a CLI client to the
+      on-device WiFi bridge: push scripts, run Lua live, grab
+      screenshots and hot-reload the game without touching the console.
+    </p>
+    <p>Engine features: scenes, 2D (sprites, tilemaps, AABB physics),
+    3D (OneLua amg: OBJ models, cameras, lights, fog, physics), sound,
+    asset pipeline with 512x512 PSP limits, crash recovery mode that
+    stays connected to the agent.</p>
+  </description>
+  <launchable type="desktop-id">io.github.timkerton7byte.gobrew.desktop</launchable>
+  <url type="homepage">https://github.com/timkerton7-byte/gobrew</url>
+  <developer_name>timkerton7-byte</developer_name>
+  <releases>
+    <release version="0.1.0" date="2026-12-29">
+      <description>
+        <p>First release: engine core, 2D/3D demos, agent bridge, MCP server.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

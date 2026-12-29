@@ -31,6 +31,42 @@ OpenCode ──MCP──► gobrew_mcp.py ──WiFi/TCP──► agent.lua на
 5. `python tools/gobrew_bridge.py ping` — должно ответить
 6. Для MCP: открой проект в OpenCode (`opencode.json` уже настроен)
 
+## Релизы: exe / AppImage (без питона на борту)
+
+Готовые сборки лежат в [Releases](https://github.com/timkerton7-byte/gobrew/releases),
+собирает GitHub Actions по тегу `v*`:
+
+| Файл | Что это |
+|---|---|
+| `GoBrew-<ver>-windows-x64.zip` | `gobrew.exe` + `gobrew.json` + `psp/` + `docs/` — распаковать и работать |
+| `GoBrew-<ver>-linux-x86_64.AppImage` | самодостаточный AppImage (chmod +x и запуск) |
+
+Один бинарник = всё: MCP-сервер (по умолчанию, без аргументов) + CLI моста
++ конвертер арта + генератор ассетов:
+
+```
+gobrew.exe ping                        ./GoBrew-*.AppImage ping
+gobrew.exe shot out.png                ./GoBrew-*.AppImage shot out.png
+gobrew.exe deploy                      ./GoBrew-*.AppImage deploy
+gobrew.exe convert art/hero.png        ./GoBrew-*.AppImage convert art/hero.png
+gobrew.exe assets                      ./GoBrew-*.AppImage assets
+```
+
+MCP для OpenCode с бинариком:
+
+```jsonc
+{
+  "mcp": { "servers": { "gobrew": {
+    "type": "local",
+    "command": ["C:/tools/gobrew/gobrew.exe"]   // или путь к .AppImage
+  } } }
+}
+```
+
+`gobrew.json` кладётся рядом с бинарником (в AppImage — внутри, рядом с
+данными). Замечание: SmartScreen может ворчать на неподписанный exe —
+«Выполнить в любом случае».
+
 ## Документация
 
 - `docs/INSTALL.md` — установка на PSP Go / PPSSPP, WiFi, траблшутинг
@@ -50,5 +86,3 @@ SELECT — отладка · L+R+START — выход
 - 3D — обёртка над amg: возможности богатые (физика, тени), но сложные
   сцены тянет слабо — PSP всё-таки 2004 год
 - PNG ≤ 512x512 (лимит OneLua), RAM 64 МБ
-
-Сделано в сессионном запале: «мне нехуй делать» → движок. Enjoy.

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GoBrew
+GenericComment=Tiny Lua game engine for PSP Go
+Comment=PSP Go engine PC tools: MCP server + WiFi bridge to the console
+Exec=gobrew
+Icon=io.github.timkerton7byte.gobrew
+Categories=Development;Game;
+Terminal=true
+NoDisplay=false

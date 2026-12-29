@@ -28,6 +28,24 @@ PSP-сторона: `psp/bridge/agent.lua` — TCP-сервер, обрабат�
 }
 ```
 
+**Вариант с готовым бинариком** (из Releases, без питона):
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "gobrew": {
+        "type": "local",
+        "command": ["C:/tools/gobrew/gobrew.exe"]   // или путь к .AppImage
+      }
+    }
+  }
+}
+```
+
+Бинарник без аргументов = MCP-сервер; с аргументами (`ping`, `shot`,
+`deploy`, `convert`...) = CLI моста. `gobrew.json` рядом с ним.
+
 Открой папку проекта в OpenCode — сервер подхватится сам
 (`opencode mcp list` покажет `gobrew connected`).
 

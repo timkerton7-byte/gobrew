@@ -21,11 +21,11 @@ import pathlib
 import socket
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from gobrew_common import app_root
 
 
 def load_config() -> dict:
-    cfg_path = ROOT / "gobrew.json"
+    cfg_path = app_root() / "gobrew.json"
     cfg = {"psp": {"host": "192.168.1.77", "port": 7777, "timeout": 8}}
     if cfg_path.exists():
         try:
@@ -80,21 +80,31 @@ class GobrewBridge:
                     s.sendall(payload)
             else:
                 s.sendall(f"{header}\n".encode())
-            resp = self._recvline(f)
-            if resp.startswith("ERR"):
-                raise BridgeError(resp[4:].strip() or "PSP returned error")
-            parts = resp.split(" ", 2)
-            # длина = следующий токен-число после OK/RET
-            if len(parts) >= 2 and parts[0] in ("OK", "RET") and parts[1].isdigit():
-                n = int(parts[1])
-                data = b""
-                while len(data) < n:
-                    chunk = s.recv(min(65536, n - len(data)))
-                    if not chunk:
-                        break
-                    data += chunk
-                text = parts[2] if len(parts) > 2 else ""
-                return text, data
+            try:
+                resp = self._recvline(f)
+                if resp.startswith("ERR"):
+                    raise BridgeError(resp[4:].strip() or "PSP returned error")
+                parts = resp.split(" ", 2)
+                # длина = следующий токен-число после OK/RET
+                if len(parts) >= 2 and parts[0] in ("OK", "RET") and parts[1].isdigit():
+                    n = int(parts[1])
+                    data = b""
+                    while len(data) < n:
+                        chunk = s.recv(min(65536, n - len(data)))
+                        if not chunk:
+                            break
+                        data += chunk
+                    text = parts[2] if len(parts) > 2 else ""
+                    return text, data
+            except (socket.timeout, TimeoutError) as e:
+                raise BridgeError(
+                    f"timeout waiting for reply from {self.host}:{self.port}. "
+                    "Is the game running on PSP with WiFi connected and bridge enabled?"
+                ) from e
+            except OSError as e:
+                raise BridgeError(f"connection error while talking to PSP: {e}") from e
+            text = resp[3:] if resp.startswith("OK ") else resp
+            return text, b""
             text = resp[3:] if resp.startswith("OK ") else resp
             return text, b""
 
@@ -133,7 +143,7 @@ class GobrewBridge:
 
     def deploy(self, src_dir: pathlib.Path | None = None, remote_prefix: str = "") -> list[str]:
         """Залить все файлы из psp/ на PSP. Возвращает список строк-результатов."""
-        src = src_dir or (ROOT / "psp")
+        src = src_dir or (app_root() / "psp")
         results = []
         for p in sorted(src.rglob("*")):
             if not p.is_file() or p.name == "tmp_shot.png":
@@ -146,8 +156,8 @@ class GobrewBridge:
 
 
 # ----------------------------------------------------------------- CLI
-def main() -> int:
-    argv = sys.argv[1:]
+def main(argv: list[str] | None = None) -> int:
+    argv = argv if argv is not None else sys.argv[1:]
     if not argv:
         print(__doc__)
         return 1
@@ -172,7 +182,7 @@ def main() -> int:
             print(f"saved {local} ({len(data)} bytes)")
         elif cmd == "shot":
             data = br.screenshot()
-            out = pathlib.Path(argv[1]) if len(argv) > 1 else ROOT / "last_shot.png"
+            out = pathlib.Path(argv[1]) if len(argv) > 1 else app_root() / "last_shot.png"
             out.write_bytes(data)
             print(f"saved {out} ({len(data)} bytes)")
         elif cmd == "list":
