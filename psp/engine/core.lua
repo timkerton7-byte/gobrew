@@ -8,7 +8,7 @@
 local GB = {}
 
 GB.name    = "GoBrew"
-GB.version = "0.1.0"
+GB.version = "0.2.0"
 GB.APP     = ""            -- корень приложения (со слэшем на конце)
 GB.isemu   = false         -- true, если запущено в PPSSPP
 

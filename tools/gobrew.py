@@ -17,7 +17,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 USAGE = """GoBrew - PC tools for the tiny PSP Go Lua engine
 
 usage:
-  gobrew [mcp]                       run MCP server (for OpenCode etc.)
+  gobrew [mcp]                       MCP server when run by an MCP client (piped stdio);
+                                     double-click / interactive start opens the UI
+  gobrew ui                          GoBrew Workbench (graphical UI)
   gobrew ping                        check the bridge on PSP
   gobrew logs [n]                    engine log tail
   gobrew eval "<lua code>"           run Lua inside the running game
@@ -43,7 +45,16 @@ def _version() -> str:
 
 def main() -> int:
     argv = sys.argv[1:]
-    cmd = argv[0] if argv else "mcp"
+    if argv:
+        cmd = argv[0]
+    else:
+        # Без аргументов: запущено человеком (TTY) -> Workbench UI,
+        # из MCP-клиента (stdin/stdout — пайпы) -> MCP-сервер.
+        try:
+            interactive = sys.stdin.isatty() and sys.stdout.isatty()
+        except Exception:  # noqa: BLE001
+            interactive = False
+        cmd = "ui" if interactive else "mcp"
 
     if cmd in ("--help", "-h", "help"):
         print(USAGE)
@@ -56,6 +67,10 @@ def main() -> int:
     if cmd == "mcp":
         import gobrew_mcp  # noqa: PLC0415
         return gobrew_mcp.main()
+
+    if cmd == "ui":
+        import gobrew_ui  # noqa: PLC0415
+        return gobrew_ui.main()
 
     if cmd == "assets":
         import make_assets  # noqa: PLC0415

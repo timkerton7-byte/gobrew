@@ -41,16 +41,34 @@ OpenCode ──MCP──► gobrew_mcp.py ──WiFi/TCP──► agent.lua на
 | `GoBrew-<ver>-windows-x64.zip` | `gobrew.exe` + `gobrew.json` + `psp/` + `docs/` — распаковать и работать |
 | `GoBrew-<ver>-linux-x86_64.AppImage` | самодостаточный AppImage (chmod +x и запуск) |
 
-Один бинарник = всё: MCP-сервер (по умолчанию, без аргументов) + CLI моста
-+ конвертер арта + генератор ассетов:
+Один бинарник = всё: MCP-сервер (для агентов) + CLI моста + конвертер арта
++ генератор ассетов + **Workbench UI**:
 
 ```
+двойной клик по gobrew.exe  ->  Workbench UI (для себя)
 gobrew.exe ping                        ./GoBrew-*.AppImage ping
 gobrew.exe shot out.png                ./GoBrew-*.AppImage shot out.png
 gobrew.exe deploy                      ./GoBrew-*.AppImage deploy
 gobrew.exe convert art/hero.png        ./GoBrew-*.AppImage convert art/hero.png
 gobrew.exe assets                      ./GoBrew-*.AppImage assets
+gobrew.exe mcp                         MCP-сервер (для агентов, или просто пайпы)
 ```
+
+## Workbench UI
+
+`gobrew ui` (или двойной клик по exe) открывает рабочий стол движка:
+
+| Вкладка | Что делает |
+|---|---|
+| **Console** | живой лог PSP с автоподгрузкой + EVAL-строка (Lua выполняется прямо в работающей игре) |
+| **Scenes** | список `psp/game/*.lua`: открыть, создать (шаблон 2D/3D), запушить на PSP, **переключить сцену на устройстве** |
+| **Editor** | встроенный редактор Lua: Load → правка → Save / Save+Push / Save+Push+Reload |
+| **Screenshot** | скриншот экрана PSP (480x272 x2), режим **auto (2s)** — живая картинка с консоли, Save as... |
+| **Assets** | файлы `psp/assets` с превью + конвертер арта с ПК (автоскейл под лимит 512x512) |
+
+Тулбар: host/port PSP, Ping, **Deploy psp/** (залить всё + перезапуск), Reload,
+Save config (пишет `gobrew.json` рядом с exe). Статус-бар снизу показывает
+живой ответ моста (сцена/fps/ram).
 
 MCP для OpenCode с бинариком:
 

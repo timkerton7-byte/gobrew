@@ -31,7 +31,7 @@ from gobrew_common import app_root  # noqa: E402
 ROOT = app_root()
 
 PSP_DIR = ROOT / "psp"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 SCENE_TEMPLATE_2D = '''----------------------------------------------------------------------
 -- GOBREW :: game/{name}.lua  (auto-generated scene scaffold)
